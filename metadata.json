@@ -1,0 +1,6 @@
+{
+  "name": "Neptune Sports",
+  "description": "High-performance cricket bats and gear.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
