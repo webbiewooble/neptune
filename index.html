@@ -1,13 +1,577 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Google AI Studio App</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neptune Sports</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'neptune-red': '#E63946',
+            'neptune-dark': '#111827',
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Custom CSS -->
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700;800&display=swap');
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f9fafb;
+      color: #111827;
+      overflow-x: hidden;
+    }
+    
+    .heading-bold {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    ::selection {
+      background-color: #E63946;
+      color: white;
+    }
+
+    /* Scroll animations */
+    .animate-on-scroll {
+      opacity: 0;
+      transition: all 0.7s ease-out;
+    }
+    .animate-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0) translateX(0) scale(1);
+    }
+    
+    /* Starting states for animations */
+    .fade-up { transform: translateY(30px); }
+    .fade-left { transform: translateX(30px); }
+    .fade-right { transform: translateX(-30px); }
+    .scale-up { transform: scale(0.95); }
+  </style>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="min-h-screen bg-white">
+
+  <!-- Header -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-100 shadow-sm transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Logo -->
+      <div class="flex-shrink-0 flex items-center gap-2">
+        <div class="w-8 h-8 bg-neptune-red flex items-center justify-center rounded-sm -skew-x-12">
+          <span class="text-white font-display font-bold text-xl italic">N</span>
+        </div>
+        <span class="heading-bold text-2xl tracking-tighter">NEPTUNE</span>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="#" class="text-sm font-semibold tracking-wide text-gray-800 hover:text-neptune-red transition-all relative group hover:-translate-y-0.5">
+          NEW ARRIVALS
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-neptune-red transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <a href="#" class="text-sm font-semibold tracking-wide text-gray-800 hover:text-neptune-red transition-all relative group hover:-translate-y-0.5">
+          BATS
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-neptune-red transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <a href="#" class="text-sm font-semibold tracking-wide text-gray-800 hover:text-neptune-red transition-all relative group hover:-translate-y-0.5">
+          GEAR
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-neptune-red transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <a href="#" class="text-sm font-semibold tracking-wide text-gray-800 hover:text-neptune-red transition-all relative group hover:-translate-y-0.5">
+          ACCESSORIES
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-neptune-red transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <a href="#" class="text-sm font-semibold tracking-wide text-gray-800 hover:text-neptune-red transition-all relative group hover:-translate-y-0.5">
+          CUSTOM BATS
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-neptune-red transition-all duration-300 group-hover:w-full"></span>
+        </a>
+      </nav>
+
+      <!-- Icons -->
+      <div class="flex items-center gap-5">
+        <button class="text-gray-600 hover:text-neptune-red transition-colors hidden sm:block">
+          <i data-lucide="search" class="w-5 h-5"></i>
+        </button>
+        <button class="text-gray-600 hover:text-neptune-red transition-colors relative">
+          <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+          <span class="absolute -top-1.5 -right-2 bg-neptune-red text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+        </button>
+        <button class="md:hidden text-gray-600">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <div class="relative h-[90vh] min-h-[600px] bg-black overflow-hidden mt-20">
+      <!-- Background Image -->
+      <div id="hero-bg" class="absolute inset-0 transition-transform duration-[1500ms] ease-out scale-110">
+        <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent z-10"></div>
+        <img src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?q=80&w=2000&auto=format&fit=crop" alt="Cricketer in action" class="w-full h-full object-cover opacity-80" />
+      </div>
+      
+      <!-- Content -->
+      <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex flex-col justify-center">
+        <div id="hero-content" class="max-w-2xl opacity-0 translate-y-8 transition-all duration-[1000ms] ease-out delay-300">
+          <h1 class="heading-bold text-5xl sm:text-7xl text-white mb-4 leading-[1.1]">
+            FEEL THE POWER,<br />
+            <span class="text-neptune-red drop-shadow-[0_0_15px_rgba(230,57,70,0.5)]">COMMAND THE CREASE</span>
+          </h1>
+          <p class="text-lg text-gray-200 mb-8 max-w-lg font-medium">
+            Train hard & play powerful. Discover the new Neptune Sports English Willow collection designed for maximum boundary hitting.
+          </p>
+          <button class="group relative overflow-hidden bg-white text-black px-8 py-4 font-bold text-sm tracking-widest uppercase transition-all duration-300 flex items-center gap-3 hover:scale-105 active:scale-95">
+            <span class="relative z-10 group-hover:text-white transition-colors duration-300">Explore Collection</span>
+            <i data-lucide="arrow-right" class="w-5 h-5 relative z-10 group-hover:text-white transition-colors duration-300 group-hover:translate-x-1"></i>
+            <div class="absolute inset-0 bg-neptune-red transform scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-300 ease-out z-0"></div>
+          </button>
+        </div>
+        
+        <!-- Slider Dots -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex gap-3">
+          <button class="w-8 h-2.5 rounded-full bg-neptune-red transition-all duration-300"></button>
+          <button class="w-2.5 h-2.5 rounded-full bg-white/40 hover:bg-white/60 transition-all duration-300"></button>
+          <button class="w-2.5 h-2.5 rounded-full bg-white/40 hover:bg-white/60 transition-all duration-300"></button>
+          <button class="w-2.5 h-2.5 rounded-full bg-white/40 hover:bg-white/60 transition-all duration-300"></button>
+          <button class="w-2.5 h-2.5 rounded-full bg-white/40 hover:bg-white/60 transition-all duration-300"></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category Grid -->
+    <section class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 h-auto lg:h-[600px]">
+          <!-- Left Column (Large) -->
+          <div class="relative h-[400px] lg:h-full group overflow-hidden bg-gray-100 cursor-pointer animate-on-scroll fade-up">
+            <img src="https://images.unsplash.com/photo-1593341646782-e0b495cff86d?q=80&w=1000&auto=format&fit=crop" alt="English Willow Bats" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+            <div class="absolute top-6 left-6">
+              <h2 class="heading-bold text-3xl text-white">English Willow</h2>
+              <p class="text-white/80 mt-1 font-medium">Pro Grade Series</p>
+            </div>
+            <div class="absolute bottom-6 left-6 opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+              <span class="bg-neptune-red text-white px-6 py-2 text-sm font-bold uppercase tracking-wider">Shop Now</span>
+            </div>
+          </div>
+
+          <!-- Right Column -->
+          <div class="grid grid-rows-2 gap-4 h-[600px] lg:h-full">
+            <!-- Right Top (Wide) -->
+            <div class="relative h-full group overflow-hidden bg-gray-100 cursor-pointer animate-on-scroll fade-up" style="transition-delay: 100ms;">
+              <img src="https://images.unsplash.com/photo-1624526267942-ab0f0b62bc3a?q=80&w=1000&auto=format&fit=crop" alt="Kashmir Willow Bats" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+              <div class="absolute top-6 left-6">
+                <h2 class="heading-bold text-2xl text-white">Kashmir Willow</h2>
+                <p class="text-white/80 mt-1 font-medium">Club & Academy</p>
+              </div>
+              <div class="absolute bottom-6 left-6 opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                <span class="bg-white text-black px-6 py-2 text-sm font-bold uppercase tracking-wider">Shop Now</span>
+              </div>
+            </div>
+
+            <!-- Right Bottom (Split) -->
+            <div class="grid grid-cols-2 gap-4 h-full">
+              <div class="relative h-full group overflow-hidden bg-gray-100 cursor-pointer animate-on-scroll fade-up" style="transition-delay: 200ms;">
+                <img src="https://images.unsplash.com/photo-1589801258579-18e091f4ca26?q=80&w=600&auto=format&fit=crop" alt="Batting Gloves" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                <div class="absolute top-4 left-4">
+                  <h2 class="heading-bold text-xl text-white">Gloves</h2>
+                </div>
+              </div>
+
+              <div class="relative h-full group overflow-hidden bg-gray-100 cursor-pointer animate-on-scroll fade-up" style="transition-delay: 300ms;">
+                <img src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?q=80&w=600&auto=format&fit=crop" alt="Accessories" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                <div class="absolute top-4 left-4">
+                  <h2 class="heading-bold text-xl text-white">Accessories</h2>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video Section -->
+    <section class="py-24 bg-[#0a0a0a] text-white overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12 animate-on-scroll fade-up">
+          <h2 class="heading-bold text-4xl md:text-5xl mb-4 text-white">THE MAKING OF A LEGEND</h2>
+          <p class="text-gray-400 max-w-2xl mx-auto text-lg">Witness the craftsmanship and precision that goes into every Neptune bat.</p>
+        </div>
+
+        <div class="relative rounded-2xl overflow-hidden aspect-video group cursor-pointer shadow-[0_0_40px_rgba(230,57,70,0.15)] animate-on-scroll scale-up">
+          <img src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?q=80&w=2000&auto=format&fit=crop" alt="Video Thumbnail" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105 opacity-60 group-hover:opacity-40" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90"></div>
+
+          <!-- Play Button -->
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div class="relative flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+              <div class="absolute w-24 h-24 bg-neptune-red/40 rounded-full animate-ping" style="animation-duration: 2s;"></div>
+              <div class="w-20 h-20 bg-neptune-red text-white rounded-full flex items-center justify-center shadow-2xl z-10 transition-transform group-hover:rotate-12 group-hover:bg-white group-hover:text-neptune-red">
+                <i data-lucide="play" class="w-8 h-8 ml-1.5 fill-current"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hover Text overlay -->
+          <div class="absolute bottom-0 left-0 p-8 md:p-12 translate-y-8 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+            <h3 class="heading-bold text-3xl md:text-4xl text-white mb-2">Behind the Scenes</h3>
+            <p class="text-gray-300 font-medium text-lg max-w-lg">Watch our master craftsmen shape the perfect English Willow from timber to masterpiece.</p>
+          </div>
+          
+          <div class="absolute top-6 right-6 px-4 py-2 bg-neptune-red/90 backdrop-blur text-white text-sm font-bold uppercase tracking-wider rounded flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-white animate-pulse"></span>
+            Watch Video
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="py-20 bg-[#f8f9fa]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+          <div>
+            <h2 class="heading-bold text-3xl md:text-4xl text-gray-900">Featured Products</h2>
+            <p class="text-gray-500 mt-2 max-w-xl">
+              Defy your limits on and off the field in our classic featured gear designed both for performance and style.
+            </p>
+          </div>
+          <div class="flex gap-2 mt-6 md:mt-0">
+            <button class="w-10 h-10 border border-gray-300 flex items-center justify-center hover:bg-neptune-red hover:text-white hover:border-neptune-red transition-colors">
+              <i data-lucide="chevron-left" class="w-5 h-5"></i>
+            </button>
+            <button class="w-10 h-10 border border-gray-300 flex items-center justify-center hover:bg-neptune-red hover:text-white hover:border-neptune-red transition-colors">
+              <i data-lucide="chevron-right" class="w-5 h-5"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Product 1 -->
+          <div class="group cursor-pointer flex flex-col h-full animate-on-scroll fade-up">
+            <div class="relative h-[450px] overflow-hidden mb-4 flex items-center justify-center bg-[#1a1a1a] rounded-sm transition-transform duration-500 hover:-translate-y-2">
+              <img src="https://images.unsplash.com/photo-1593341646782-e0b495cff86d?q=80&w=600&auto=format&fit=crop" alt="Neptune Force" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-90 group-hover:opacity-100" />
+              <div class="absolute inset-0 bg-black/10 group-hover:bg-black/30 transition-colors duration-300"></div>
+              
+              <!-- Hover Quick Action -->
+              <div class="absolute bottom-0 left-0 w-full p-4 translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 ease-out z-10">
+                <button class="w-full bg-white text-black py-3 font-bold uppercase tracking-wider text-sm flex items-center justify-center gap-2 hover:bg-neptune-red hover:text-white transition-colors duration-300 shadow-xl">
+                  <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+            <div class="flex text-yellow-400 mb-2">
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            </div>
+            <h3 class="font-semibold text-lg text-gray-900 group-hover:text-neptune-red transition-colors">Neptune Force (Match) Edition</h3>
+            <p class="text-gray-500 text-sm mb-1">English Willow Bat</p>
+            <p class="font-bold text-gray-900 mt-auto">$299.00</p>
+          </div>
+
+          <!-- Product 2 -->
+          <div class="group cursor-pointer flex flex-col h-full animate-on-scroll fade-up" style="transition-delay: 100ms;">
+            <div class="relative h-[450px] overflow-hidden mb-4 flex items-center justify-center bg-gray-200 rounded-sm transition-transform duration-500 hover:-translate-y-2">
+              <img src="https://images.unsplash.com/photo-1581655353564-df123a1eb820?q=80&w=600&auto=format&fit=crop" alt="Basic Comfort Wear Tee" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-90 group-hover:opacity-100" />
+              <div class="absolute inset-0 bg-black/10 group-hover:bg-black/30 transition-colors duration-300"></div>
+              
+              <!-- Hover Quick Action -->
+              <div class="absolute bottom-0 left-0 w-full p-4 translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 ease-out z-10">
+                <button class="w-full bg-white text-black py-3 font-bold uppercase tracking-wider text-sm flex items-center justify-center gap-2 hover:bg-neptune-red hover:text-white transition-colors duration-300 shadow-xl">
+                  <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+            <div class="flex text-yellow-400 mb-2">
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 text-gray-300 fill-current"></i>
+            </div>
+            <h3 class="font-semibold text-lg text-gray-900 group-hover:text-neptune-red transition-colors">Basic Comfort Wear Tee</h3>
+            <p class="text-gray-500 text-sm mb-1">Training Apparel</p>
+            <p class="font-bold text-gray-900 mt-auto">$25.00</p>
+          </div>
+
+          <!-- Product 3 -->
+          <div class="group cursor-pointer flex flex-col h-full animate-on-scroll fade-up" style="transition-delay: 200ms;">
+            <div class="relative h-[450px] overflow-hidden mb-4 flex items-center justify-center bg-gray-200 rounded-sm transition-transform duration-500 hover:-translate-y-2">
+              <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=600&auto=format&fit=crop" alt="Pro Compression Bottoms" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-90 group-hover:opacity-100" />
+              <div class="absolute inset-0 bg-black/10 group-hover:bg-black/30 transition-colors duration-300"></div>
+              
+              <!-- Hover Quick Action -->
+              <div class="absolute bottom-0 left-0 w-full p-4 translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 ease-out z-10">
+                <button class="w-full bg-white text-black py-3 font-bold uppercase tracking-wider text-sm flex items-center justify-center gap-2 hover:bg-neptune-red hover:text-white transition-colors duration-300 shadow-xl">
+                  <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+            <div class="flex text-yellow-400 mb-2">
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            </div>
+            <h3 class="font-semibold text-lg text-gray-900 group-hover:text-neptune-red transition-colors">Pro Compression Bottoms</h3>
+            <p class="text-gray-500 text-sm mb-1">Base Layer</p>
+            <p class="font-bold text-gray-900 mt-auto">$45.00</p>
+          </div>
+        </div>
+        
+        <!-- Pagination Dots -->
+        <div class="flex justify-center mt-12 gap-3">
+          <div class="w-8 h-2 rounded-full bg-neptune-red transition-all"></div>
+          <div class="w-2 h-2 rounded-full bg-gray-300 hover:bg-gray-400 cursor-pointer transition-all"></div>
+          <div class="w-2 h-2 rounded-full bg-gray-300 hover:bg-gray-400 cursor-pointer transition-all"></div>
+          <div class="w-2 h-2 rounded-full bg-gray-300 hover:bg-gray-400 cursor-pointer transition-all"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Promo Banner -->
+    <section class="relative py-32 bg-black overflow-hidden flex items-center justify-center min-h-[500px] group">
+      <!-- Parallax Background simulating -->
+      <div class="absolute inset-0 opacity-40 group-hover:opacity-60 transition-opacity duration-700">
+        <img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?q=80&w=2000&auto=format&fit=crop" alt="Texture" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000" />
+      </div>
+      
+      <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/80"></div>
+
+      <div class="relative z-10 text-center px-4 flex flex-col items-center">
+        <div class="flex items-center justify-center gap-4 mb-4 animate-on-scroll fade-up">
+          <span class="heading-bold text-4xl text-white tracking-widest">NEPTUNE</span>
+          <span class="text-xl text-neptune-red animate-pulse">X</span>
+          <span class="heading-bold text-4xl text-white tracking-widest">RECOVER</span>
+        </div>
+        
+        <h2 class="heading-bold text-7xl md:text-9xl text-transparent bg-clip-text bg-gradient-to-r from-neptune-red to-red-500 tracking-tight mb-10 drop-shadow-[0_0_30px_rgba(230,57,70,0.3)] hover:drop-shadow-[0_0_50px_rgba(230,57,70,0.6)] transition-all duration-500 cursor-default animate-on-scroll scale-up" style="transition-delay: 100ms;">
+          RECOVER
+        </h2>
+
+        <button class="group/btn relative overflow-hidden bg-white text-black px-10 py-4 font-bold text-lg tracking-widest uppercase flex items-center gap-3 animate-on-scroll fade-up hover:scale-105 active:scale-95" style="transition-delay: 200ms;">
+          <span class="relative z-10 group-hover/btn:text-white transition-colors duration-300">Shop Now</span>
+          <i data-lucide="arrow-right" class="w-5 h-5 relative z-10 group-hover/btn:text-white transition-colors duration-300 group-hover/btn:translate-x-1"></i>
+          <div class="absolute inset-0 bg-neptune-red transform scale-y-0 origin-bottom group-hover/btn:scale-y-100 transition-transform duration-300 ease-out z-0"></div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Trust Badges -->
+    <section class="py-16 border-y border-gray-200 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div class="flex items-start gap-4 group animate-on-scroll fade-up">
+            <div class="flex-shrink-0">
+              <i data-lucide="package" class="w-8 h-8 text-gray-800 group-hover:text-neptune-red transition-colors" stroke-width="1.5"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-gray-900 text-lg mb-1">Free Shipping</h3>
+              <p class="text-sm text-gray-500 leading-relaxed">Free Shipping for prepaid orders</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4 group animate-on-scroll fade-up" style="transition-delay: 100ms;">
+            <div class="flex-shrink-0">
+              <i data-lucide="refresh-cw" class="w-8 h-8 text-gray-800 group-hover:text-neptune-red transition-colors" stroke-width="1.5"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-gray-900 text-lg mb-1">Easy Exchange</h3>
+              <p class="text-sm text-gray-500 leading-relaxed">Hassle-free exchange process for your convenience.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4 group animate-on-scroll fade-up" style="transition-delay: 200ms;">
+            <div class="flex-shrink-0">
+              <i data-lucide="headset" class="w-8 h-8 text-gray-800 group-hover:text-neptune-red transition-colors" stroke-width="1.5"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-gray-900 text-lg mb-1">Full Support</h3>
+              <p class="text-sm text-gray-500 leading-relaxed">We provide complete support until your product is delivered.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4 group animate-on-scroll fade-up" style="transition-delay: 300ms;">
+            <div class="flex-shrink-0">
+              <i data-lucide="credit-card" class="w-8 h-8 text-gray-800 group-hover:text-neptune-red transition-colors" stroke-width="1.5"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-gray-900 text-lg mb-1">Flexible Payment</h3>
+              <p class="text-sm text-gray-500 leading-relaxed">Pay with Multiple Credit Cards.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#0a0a0a] text-white pt-20 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Top Newsletter Section -->
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-10 mb-16 pb-16 border-b border-white/10">
+        <div class="w-full md:w-1/2 animate-on-scroll fade-right">
+          <h3 class="heading-bold text-2xl mb-2">Get our emails for info on new items, sales and more.</h3>
+          <p class="text-gray-400 text-sm mb-4">Subscribe Now</p>
+          <div class="flex w-full max-w-md group">
+            <input type="email" placeholder="Enter your email address" class="bg-white/5 border border-white/10 text-white px-4 py-3 flex-grow outline-none text-sm transition-all focus:border-neptune-red focus:bg-white/10 group-hover:border-white/20" />
+            <button class="bg-white text-black px-6 py-3 font-bold text-sm uppercase tracking-wider hover:bg-neptune-red hover:text-white transition-colors">
+              Subscribe
+            </button>
+          </div>
+          <p class="text-[10px] text-gray-500 mt-2">By subscribing you agree to our Terms & Conditions and Privacy Policy</p>
+        </div>
+        
+        <div class="w-full md:w-1/3 animate-on-scroll fade-left">
+          <h3 class="heading-bold text-xl mb-4">Need help?</h3>
+          <p class="text-xl font-bold mb-1 hover:text-neptune-red transition-colors cursor-pointer inline-block">+91 9803061407</p>
+          <p class="text-sm text-gray-400 mb-4">We are available 10:00 am - 6:00 pm</p>
+          <div class="flex gap-4">
+            <div class="w-10 h-10 rounded bg-white/5 border border-white/10 flex items-center justify-center cursor-pointer hover:bg-neptune-red hover:border-neptune-red transition-all hover:-translate-y-1 hover:scale-110">
+              <span class="text-xs font-bold">F</span>
+            </div>
+            <div class="w-10 h-10 rounded bg-white/5 border border-white/10 flex items-center justify-center cursor-pointer hover:bg-neptune-red hover:border-neptune-red transition-all hover:-translate-y-1 hover:scale-110">
+              <span class="text-xs font-bold">I</span>
+            </div>
+            <div class="w-10 h-10 rounded bg-white/5 border border-white/10 flex items-center justify-center cursor-pointer hover:bg-neptune-red hover:border-neptune-red transition-all hover:-translate-y-1 hover:scale-110">
+              <span class="text-xs font-bold">Y</span>
+            </div>
+            <div class="w-10 h-10 rounded bg-white/5 border border-white/10 flex items-center justify-center cursor-pointer hover:bg-neptune-red hover:border-neptune-red transition-all hover:-translate-y-1 hover:scale-110">
+              <span class="text-xs font-bold">T</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Links Section -->
+      <div class="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-16">
+        <div class="lg:col-span-2 pr-8 animate-on-scroll fade-up">
+          <div class="flex items-center gap-2 mb-6 group cursor-pointer">
+            <div class="w-8 h-8 bg-neptune-red flex items-center justify-center rounded-sm -skew-x-12 group-hover:skew-x-0 transition-transform duration-300">
+              <span class="text-white font-display font-bold text-xl italic">N</span>
+            </div>
+            <span class="heading-bold text-2xl tracking-tighter">NEPTUNE</span>
+          </div>
+          <p class="text-sm text-gray-400 leading-relaxed mb-4">
+            Neptune Sports Pvt. Ltd., 407, Leather Complex, Kapurthala Road, Jalandhar - 144021, Punjab
+          </p>
+          <p class="text-sm text-gray-400 hover:text-white transition-colors cursor-pointer">coordinator@neptune.com</p>
+          <p class="text-sm text-gray-400 hover:text-white transition-colors cursor-pointer">+91 9803061407</p>
+        </div>
+
+        <div class="animate-on-scroll fade-up" style="transition-delay: 100ms;">
+          <h4 class="font-bold mb-6 text-lg">Information</h4>
+          <ul class="space-y-3 text-sm text-gray-400">
+            <li><a href="#" class="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">About Us</a></li>
+            <li><a href="#" class="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Privacy Policy</a></li>
+            <li><a href="#" class="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Delivery and Returns Policy</a></li>
+            <li><a href="#" class="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Terms and Conditions</a></li>
+            <li><a href="#" class="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Catalogue</a></li>
+          </ul>
+        </div>
+
+        <div class="animate-on-scroll fade-up" style="transition-delay: 200ms;">
+          <h4 class="font-bold mb-6 text-lg">Customer Support</h4>
+          <ul class="space-y-3 text-sm text-gray-400">
+            <li><a href="#" class="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Size Chart</a></li>
+            <li><a href="#" class="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Fit Guide</a></li>
+            <li><a href="#" class="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Blog</a></li>
+            <li><a href="#" class="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Fabric Guide</a></li>
+            <li><a href="#" class="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">FAQ</a></li>
+            <li><a href="#" class="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Contact us</a></li>
+          </ul>
+        </div>
+
+        <div class="animate-on-scroll fade-up" style="transition-delay: 300ms;">
+          <h4 class="font-bold mb-6 text-lg">Account</h4>
+          <ul class="space-y-3 text-sm text-gray-400">
+            <li><a href="#" class="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Dashboard</a></li>
+            <li><a href="#" class="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">My Orders</a></li>
+            <li><a href="#" class="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">My Wishlist</a></li>
+            <li><a href="#" class="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Track My Orders</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Copyright -->
+      <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+        <p>Copyright 2026 © NEPTUNE Sports. All right reserved.</p>
+        <div class="flex gap-6">
+          <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+          <a href="#" class="hover:text-white transition-colors">Terms and Conditions</a>
+          <a href="#" class="hover:text-white transition-colors">Delivery and Returns Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Trigger hero animations immediately on load
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        const bg = document.getElementById('hero-bg');
+        if (bg) {
+          bg.classList.remove('scale-110');
+          bg.classList.add('scale-100');
+        }
+        const content = document.getElementById('hero-content');
+        if (content) {
+          content.classList.remove('opacity-0', 'translate-y-8');
+          content.classList.add('opacity-100', 'translate-y-0');
+        }
+      }, 100);
+    });
+
+    // Intersection Observer for scroll animations
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.15
+    };
+
+    const observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.animate-on-scroll').forEach((el) => {
+      observer.observe(el);
+    });
+  </script>
+</body>
 </html>
 
